@@ -10,5 +10,8 @@ public interface BookingService {
 	public Bookingdto getbookingdetails(Long id);
 	
 	public String deletbookingdetails(Long bookingid);
+	
+	public Bookingdto updatebooking(Long Id , Bookingdto bookingdto);
+		
 
 }

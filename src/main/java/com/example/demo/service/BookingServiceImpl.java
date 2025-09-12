@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import java.util.Optional;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +11,7 @@ import com.example.demo.dto.Bookingdto;
 import com.example.demo.entity.BookingEntity;
 import com.example.demo.repo.BookingRepo;
 
+import ch.qos.logback.core.joran.util.beans.BeanUtil;
 import jakarta.transaction.Transactional;
 
 @Service
@@ -41,6 +43,18 @@ public class BookingServiceImpl implements BookingService {
 			return " Booking id "+bookingid +"has deleted ";
 		}
 		return " Booking id "+bookingid +"has not deleted ";
+	}
+
+	@Override
+	public Bookingdto updatebooking(Long Id, Bookingdto bookingdto) {
+		BookingEntity save=null;
+		if(bookingrepo.findById(Id)!=null) {
+			BeanUtils.copyProperties(bookingdto, BookingEntity.class);
+			BookingEntity bookingentity=new BookingEntity();
+			bookingentity.setBookingId(Id);
+			 save = bookingrepo.save(bookingentity);
+		}
+		return bookingmapper.converdto(save);
 	}
 
 }
